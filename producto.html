@@ -31,8 +31,15 @@
   .galeria{flex:1 1 460px;min-width:0}
   .foto{background:var(--celeste);border:4px solid var(--tinta);border-radius:32px;box-shadow:10px 10px 0 var(--violeta);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;position:relative;transition:background .25s}
   .badge{position:absolute;top:20px;left:20px;background:var(--rojo);color:#fff;font-size:12px;padding:8px 12px;border-radius:999px;border:2px solid var(--tinta)}
+  .foto{overflow:hidden}
+  .tee{width:78%;height:auto;display:block;filter:drop-shadow(8px 14px 14px rgba(59,31,74,.28));transition:opacity .2s,transform .3s}
+  .tee.cargando{opacity:0}
+  .foto.detalle .tee{transform:scale(1.9) translateY(4%)}
   .thumbs{display:flex;gap:12px;margin-top:20px}
-  .thumbs div{width:84px;height:84px;border:3px solid var(--tinta);border-radius:16px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+  .thumbs button{width:88px;padding:6px 6px 8px;border:3px solid var(--tinta);border-radius:16px;background:#fff;display:grid;gap:4px;justify-items:center;font:700 12px 'Montserrat',sans-serif;color:var(--tinta);cursor:pointer}
+  .thumbs button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--crema),0 0 0 6px var(--rojo)}
+  .thumbs img{width:64px;height:64px;object-fit:contain;border-radius:10px;background:var(--fondo,var(--celeste))}
+  .thumbs .zoom img{object-fit:cover;object-position:50% 38%}
 
   .info{flex:1 1 400px;min-width:0}
   .info h1{margin:10px 0 0;font:400 clamp(40px,5vw,56px)/1.02 'Titan One';color:var(--naranja);-webkit-text-stroke:2px #fff;paint-order:stroke fill;
@@ -69,10 +76,14 @@
 <main class="wrap">
   <div class="galeria">
     <div class="foto" id="foto">
-      <svg width="62%" viewBox="0 0 120 116" aria-hidden="true"><path id="remera" d="M30 20 L45 12 Q60 22 75 12 L90 20 L106 38 L91 48 L86 42 L86 106 L34 106 L34 42 L29 48 L14 38 Z" fill="#fff" stroke="#3B1F4A" stroke-width="3" stroke-linejoin="round"/><rect x="44" y="46" width="32" height="32" rx="6" fill="none" stroke="#3B1F4A" stroke-width="1.6" stroke-dasharray="3 3"/><text x="60" y="65" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="6" fill="#3B1F4A">TU ESTAMPA</text></svg>
+      <img class="tee cargando" id="tee" alt="Remera clásica blanca, vista de frente">
       <span class="badge cap">Nuevo</span>
     </div>
-    <div class="thumbs"><div>Frente</div><div>Espalda</div><div>Detalle</div></div>
+    <div class="thumbs" id="thumbs">
+      <button type="button" data-vista="frente" aria-pressed="true"><img alt="">Frente</button>
+      <button type="button" data-vista="dorso" aria-pressed="false"><img alt="">Espalda</button>
+      <button type="button" data-vista="detalle" class="zoom" aria-pressed="false"><img alt="">Detalle</button>
+    </div>
   </div>
 
   <div class="info">
@@ -94,7 +105,7 @@
 
     <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:34px">
       <button type="button" class="btn" id="add" style="background:var(--rojo);color:#fff">Agregar al carrito</button>
-      <a class="btn" href="index.html#como" style="background:#fff;color:var(--tinta)">Subir mi diseño</a>
+      <a class="btn" href="disenar.html" style="background:#fff;color:var(--tinta)">Probar mi diseño</a>
     </div>
 
     <div class="datos">
@@ -105,17 +116,47 @@
   </div>
 </main>
 
+<script src="remeras.js"></script>
 <script>
+  // tela: 'blanca' y 'negra' usan la foto tal cual; cualquier otro color se tiñe sobre la blanca
   const colores = [
-    { nombre: 'Blanco',  hex: '#FFFFFF', fondo: '#02B2E6' },
-    { nombre: 'Negro',   hex: '#2A2230', fondo: '#FABC16' },
-    { nombre: 'Celeste', hex: '#02B2E6', fondo: '#FABC16' },
-    { nombre: 'Violeta', hex: '#8755A1', fondo: '#F58220' }
+    { nombre: 'Blanco',  hex: '#FFFFFF', tela: 'blanca',  fondo: '#02B2E6' },
+    { nombre: 'Negro',   hex: '#151515', tela: 'negra',   fondo: '#FABC16' },
+    { nombre: 'Celeste', hex: '#78A3DE', tela: '#78A3DE', fondo: '#FABC16' },
+    { nombre: 'Violeta', hex: '#8755A1', tela: '#8755A1', fondo: '#F58220' }
   ];
   const talles = ['S', 'M', 'L', 'XL', 'XXL'];
 
   const foto = document.getElementById('foto');
-  const remera = document.getElementById('remera');
+  const teeImg = document.getElementById('tee');
+  const thumbs = document.getElementById('thumbs');
+  let colorActual = colores[0], vista = 'frente', logo = null, pedido = 0;
+
+  async function pintar() {
+    const n = ++pedido, c = colorActual;
+    teeImg.classList.add('cargando');
+    try {
+      if (!logo) logo = await mutaLogo();
+      const [frente, dorso] = await Promise.all([
+        mutaRemera({ color: c.tela, lado: 'frente', estampa: logo, ancho: 26, alto: 24 }),
+        mutaRemera({ color: c.tela, lado: 'dorso' })
+      ]);
+      if (n !== pedido) return;
+      const imgs = thumbs.querySelectorAll('img');
+      imgs[0].src = frente; imgs[1].src = dorso; imgs[2].src = frente;
+      thumbs.style.setProperty('--fondo', c.fondo);
+      teeImg.src = vista === 'dorso' ? dorso : frente;
+      foto.classList.toggle('detalle', vista === 'detalle');
+      teeImg.alt = `Remera clásica ${c.nombre.toLowerCase()}, ${vista === 'dorso' ? 'vista de espalda' : vista === 'detalle' ? 'detalle de la estampa' : 'vista de frente'}`;
+      teeImg.classList.remove('cargando');
+    } catch (e) { teeImg.classList.remove('cargando'); }
+  }
+  thumbs.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    vista = b.dataset.vista;
+    thumbs.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    pintar();
+  });
   const colorName = document.getElementById('color-name');
   const sizeName = document.getElementById('size-name');
   const addBtn = document.getElementById('add');
@@ -141,7 +182,7 @@
     b.addEventListener('click', () => {
       swWrap.querySelectorAll('.sw').forEach(x => x.setAttribute('aria-pressed', 'false'));
       b.setAttribute('aria-pressed', 'true');
-      remera.setAttribute('fill', c.hex);
+      colorActual = c; pintar();
       foto.style.background = c.fondo;
       colorName.textContent = c.nombre;
       resetAdd();
@@ -164,6 +205,8 @@
     });
     szWrap.appendChild(b);
   });
+
+  pintar();
 
   addBtn.addEventListener('click', () => {
     carrito++;

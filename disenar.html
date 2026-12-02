@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diseñá tu remera — Muta Estampas</title>
+<meta name="description" content="Subí tu imagen, elegí el color de la remera y mirá cómo queda estampada en DTF antes de encargarla.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --crema:#FFF1C9; --tinta:#3B1F4A; --tinta-2:#5E3A72;
+    --rojo:#E91D22; --celeste:#02B2E6; --amarillo:#FABC16; --naranja:#F58220; --violeta:#8755A1;
+    --gutter:24px;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:0;background:var(--crema);color:var(--tinta);font-family:'Montserrat',sans-serif;font-weight:500}
+  a{color:var(--violeta)} a:hover{color:var(--tinta-2)}
+  button{font:inherit;color:inherit;cursor:pointer}
+  :focus-visible{outline:3px solid var(--violeta);outline-offset:3px}
+  .wrap{max-width:1200px;margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter)}
+  .cap{font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+
+  /* ---------- cabecera de la tienda ---------- */
+  .topbar{background:var(--violeta);color:var(--crema);font-size:12px;text-align:center;padding:10px 16px}
+  header .wrap{padding-top:20px;padding-bottom:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+  .logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .logo-m{width:48px;height:48px;border:3px solid var(--violeta);border-radius:50%;display:flex;align-items:center;justify-content:center;font:24px 'Titan One';color:var(--naranja);background:#fff}
+  .logo-t{font:26px 'Titan One';color:var(--violeta);letter-spacing:.04em}
+  nav{display:flex;flex-wrap:wrap;align-items:center;gap:24px;font-weight:700;font-size:16px}
+  nav a{text-decoration:none;color:var(--tinta)}
+  nav a[aria-current="page"]{color:var(--violeta);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+  .carrito{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--tinta);color:var(--crema)!important}
+
+  .intro{padding-top:12px;padding-bottom:8px}
+  .intro h1{margin:8px 0 0;font:400 clamp(40px,6vw,64px)/1.02 'Titan One';color:var(--naranja);-webkit-text-stroke:2px #fff;paint-order:stroke fill;
+    text-shadow:1px 1px 0 var(--violeta),2px 2px 0 var(--violeta),3px 3px 0 var(--violeta),4px 4px 0 var(--violeta),5px 5px 0 var(--violeta)}
+  .intro p{margin:14px 0 0;font-size:18px;line-height:1.55;max-width:560px}
+
+  /* ---------- generador ---------- */
+  .generador{display:grid;gap:28px;padding-top:24px;padding-bottom:140px}
+  @media (min-width:900px){
+    .generador{grid-template-columns:1.1fr 1fr;gap:48px;align-items:start}
+    .generador .estudio-col{position:sticky;top:20px}
+  }
+  .estudio-col{display:grid;gap:14px;min-width:0}
+  .g-lienzo{width:100%;max-width:100%;aspect-ratio:1/1;display:block;border:4px solid var(--tinta);border-radius:32px;box-shadow:10px 10px 0 var(--violeta);background:var(--celeste);touch-action:none;cursor:grab}
+  .g-lienzo.drag{cursor:grabbing}
+  .lectura .medida{font-weight:800;font-size:14px;letter-spacing:.12em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+  .ayuda{margin:0;font-size:14px;line-height:1.5;color:var(--tinta-2)}
+
+  .controles{display:grid;gap:22px;min-width:0}
+  .paso{display:grid;gap:14px;background:#fff;border:3px solid var(--tinta);border-radius:22px;padding:22px}
+  .paso-titulo{margin:0;font:400 24px/1.1 'Titan One';display:flex;gap:12px;align-items:center}
+  .paso-titulo b{width:44px;height:44px;border-radius:50%;border:3px solid var(--tinta);display:inline-grid;place-items:center;font:400 20px 'Titan One';flex:none}
+  .paso:nth-child(1) .paso-titulo b{background:var(--naranja)}
+  .paso:nth-child(2) .paso-titulo b{background:var(--celeste)}
+  .paso:nth-child(3) .paso-titulo b{background:var(--amarillo)}
+  .opt-label{display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:15px}
+  .opt-label em{font-style:normal;font-weight:500}
+
+  .subir{position:relative;display:grid;gap:6px;justify-items:center;text-align:center;border:3px dashed var(--tinta);border-radius:18px;background:var(--crema);padding:22px 16px;cursor:pointer;transition:background .15s}
+  .subir:hover{background:#FFE9A8}
+  .subir.arrastrando{background:var(--amarillo)}
+  .subir strong{font:400 20px/1.1 'Titan One'}
+  .subir small{color:var(--tinta-2);font-size:13px}
+  .subir input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+  .subir:focus-within{outline:3px solid var(--violeta);outline-offset:3px}
+
+  .slider{display:grid;gap:6px}
+  .slider label{display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:15px}
+  .slider label output{font-weight:500;font-variant-numeric:tabular-nums}
+  .slider input{width:100%;accent-color:var(--violeta);height:28px;margin:0}
+
+  .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .seg.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .seg button{min-height:48px;border:3px solid var(--tinta);background:#fff;border-radius:14px;padding:0 6px;font-weight:800;font-size:15px}
+  .seg button[aria-pressed="true"]{background:var(--tinta);color:var(--crema)}
+
+  .g-swatches{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+  .g-swatches button,.bg-swatches button{aspect-ratio:1/1;width:100%;padding:0;border-radius:50%;background:var(--sw);border:3px solid var(--tinta)}
+  .g-swatches button[aria-pressed="true"],.bg-swatches button[aria-pressed="true"]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--rojo)}
+  .bg-swatches{display:flex;gap:10px;align-items:center}
+  .bg-swatches button{width:40px;flex:none}
+
+  .g-fila{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between}
+  .g-fila .ayuda{flex:1 1 180px;overflow-wrap:anywhere}
+  .g-chip,.acciones-sec button{min-height:44px;border:3px solid var(--tinta);background:#fff;border-radius:999px;padding:0 18px;font-weight:800;font-size:14px;transition:transform .12s,box-shadow .12s}
+  .g-chip:hover,.acciones-sec button:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--tinta)}
+  .acciones-sec{display:flex;flex-wrap:wrap;gap:10px}
+  .acciones-sec button[aria-pressed="true"]{background:var(--tinta);color:var(--crema)}
+  .g-fila input[type=color]{width:52px;height:40px;border:3px solid var(--tinta);padding:0;background:none;border-radius:12px;cursor:pointer}
+  #gen-op-imagen .subir{padding:16px}
+
+  /* ---------- barra de acciones ---------- */
+  .buybar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--crema);border-top:4px solid var(--tinta);padding:12px var(--gutter) calc(12px + env(safe-area-inset-bottom,0px))}
+  .buybar .wrap{padding:0;display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end;align-items:center}
+  .buybar .nota{margin:0 auto 0 0;font-size:14px;font-weight:700;color:var(--tinta-2)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;font-family:'Titan One',sans-serif;font-size:19px;text-decoration:none;border:3px solid var(--tinta);box-shadow:4px 4px 0 var(--tinta);background:var(--rojo);color:#fff;transition:transform .12s,box-shadow .12s}
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--tinta);color:#fff}
+  .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--tinta)}
+  .btn:disabled{opacity:.6;cursor:wait}
+  /* un solo botón rojo: si está el pedido por WhatsApp, la descarga pasa a blanco */
+  .buybar.con-wpp #gen-descargar{background:#fff;color:var(--tinta)}
+  @media (max-width:560px){ .buybar .nota{display:none} .btn{flex:1 1 0;padding:0 14px;font-size:17px} }
+
+  .lightbox{position:fixed;inset:0;z-index:200;background:rgba(59,31,74,.95);display:grid;grid-template-rows:auto 1fr auto;padding:calc(12px + env(safe-area-inset-top,0px)) 0 calc(16px + env(safe-area-inset-bottom,0px))}
+  .lb-top{display:flex;justify-content:space-between;align-items:center;padding-inline:var(--gutter);color:var(--crema);font:400 24px 'Titan One'}
+  .lb-cerrar{width:48px;height:48px;border-radius:50%;border:3px solid var(--crema);background:transparent;color:var(--crema);font:400 28px/1 'Montserrat'}
+  .lb-img{overflow:auto;display:grid;place-items:center;padding:12px}
+  .lb-img img{max-height:100%;max-width:100%;object-fit:contain;border-radius:20px}
+  .lb-nota{margin:0;padding:12px var(--gutter) 0;text-align:center;color:var(--crema);font-size:14px}
+
+  footer{background:var(--violeta);color:var(--crema)}
+  footer .wrap{padding-top:48px;padding-bottom:48px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+  footer a{color:var(--crema);font-weight:700}
+</style>
+</head>
+<body>
+
+<div class="topbar cap">Envíos a todo el país · Estampamos tu diseño en DTF</div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html"><span class="logo-m">M</span><span class="logo-t">MUTA</span></a>
+    <nav>
+      <a href="index.html#productos">Remeras</a>
+      <a href="index.html#productos">Gorras</a>
+      <a href="disenar.html" aria-current="page">Tu diseño</a>
+      <a class="carrito" href="index.html#productos">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l-1.5 12h-11z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        Carrito (<span id="cart-count">0</span>)
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="wrap intro">
+  <p class="cap" style="margin:0;font-size:13px;color:var(--violeta)">Generador de mockups</p>
+  <h1>Diseñá tu remera</h1>
+  <p>Subí tu imagen, elegí el color de la remera y mirá cómo queda estampada antes de encargarla.</p>
+</section>
+
+<div class="wrap generador">
+  <div class="estudio-col">
+    <div class="seg" role="group" aria-label="Vista de la remera">
+      <button type="button" data-gvista="frente" aria-pressed="true">Frente</button>
+      <button type="button" data-gvista="dorso" aria-pressed="false">Espalda</button>
+      <button type="button" data-gvista="ambos" aria-pressed="false">Las dos</button>
+    </div>
+    <canvas id="gen-c" class="g-lienzo" width="1080" height="1080" aria-label="Vista previa de la remera"></canvas>
+    <div class="lectura"><span class="medida" id="gen-medida">Cargando la remera…</span></div>
+    <p class="ayuda" id="gen-info">Arrastrá la estampa para moverla.</p>
+  </div>
+
+  <div class="controles">
+    <div class="paso">
+      <p class="paso-titulo"><b>1</b>Subí tu diseño</p>
+      <div class="seg dos" role="group" aria-label="Lado que estás editando">
+        <button type="button" data-glado="frente" aria-pressed="true">Frente</button>
+        <button type="button" data-glado="dorso" aria-pressed="false">Espalda</button>
+      </div>
+      <label class="subir" id="gen-subir">
+        <input type="file" id="gen-archivo" accept="image/png,image/jpeg,image/webp">
+        <strong id="gen-subir-txt">Elegir imagen</strong>
+        <small>PNG con fondo transparente, JPG o WEBP. También podés arrastrarla acá o pegarla.</small>
+      </label>
+      <div class="g-fila"><p class="ayuda" id="gen-nombre"></p><button type="button" class="g-chip" id="gen-quitar">Quitar diseño</button></div>
+    </div>
+
+    <div class="paso">
+      <p class="paso-titulo"><b>2</b>Elegí la remera</p>
+      <div class="opt-label">Color <em id="gen-color-txt"></em></div>
+      <div class="g-swatches" id="gen-swatches" role="group" aria-label="Color de remera"></div>
+      <div class="slider"><label for="gen-ancho">Ancho de la estampa <output id="gen-ancho-v"></output></label>
+        <input type="range" id="gen-ancho" min="12" max="62" step="0.5"></div>
+      <div class="slider"><label for="gen-alto">Altura desde el cuello <output id="gen-alto-v"></output></label>
+        <input type="range" id="gen-alto" min="4" max="55" step="0.5"></div>
+      <div class="acciones-sec">
+        <button type="button" id="gen-centrar">Centrar</button>
+        <button type="button" id="gen-tela" aria-pressed="true">Textura de tela</button>
+      </div>
+    </div>
+
+    <div class="paso">
+      <p class="paso-titulo"><b>3</b>Fondo de la foto</p>
+      <div class="seg" role="group" aria-label="Tipo de fondo">
+        <button type="button" data-gfondo="liso" aria-pressed="true">Color</button>
+        <button type="button" data-gfondo="agua" aria-pressed="false">Agua</button>
+        <button type="button" data-gfondo="imagen" aria-pressed="false">Imagen</button>
+      </div>
+      <div class="g-fila" id="gen-op-liso">
+        <div class="bg-swatches" role="group" aria-label="Colores Muta">
+          <button type="button" data-gbg="#02B2E6" aria-label="Celeste" title="Celeste" style="--sw:#02B2E6"></button>
+          <button type="button" data-gbg="#FABC16" aria-label="Amarillo" title="Amarillo" style="--sw:#FABC16"></button>
+          <button type="button" data-gbg="#F58220" aria-label="Naranja" title="Naranja" style="--sw:#F58220"></button>
+          <button type="button" data-gbg="#8755A1" aria-label="Violeta" title="Violeta" style="--sw:#8755A1"></button>
+          <button type="button" data-gbg="#FFF1C9" aria-label="Crema" title="Crema" style="--sw:#FFF1C9"></button>
+        </div>
+        <input type="color" id="gen-colorfondo" value="#02b2e6" aria-label="Otro color de fondo">
+      </div>
+      <div class="g-fila" id="gen-op-agua" hidden><button type="button" class="g-chip" id="gen-otra">Otra textura</button><span class="ayuda">Cada textura sale distinta.</span></div>
+      <div id="gen-op-imagen" hidden>
+        <label class="subir"><input type="file" id="gen-archivofondo" accept="image/png,image/jpeg,image/webp"><strong>Subir fondo</strong><small>Se recorta al centro en cuadrado.</small></label>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap" style="padding-bottom:120px">
+    <div>
+      <div style="font:40px/1 'Titan One';color:var(--amarillo)">MUTA</div>
+      <div class="cap" style="margin-top:8px;font-size:12px">Estampas DTF · [CIUDAD]</div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:24px;font-size:16px">
+      <a href="#">Instagram</a>
+      <a href="#">WhatsApp</a>
+      <a href="#">Cambios y envíos</a>
+    </div>
+  </div>
+</footer>
+
+<div class="buybar" id="buybar">
+  <div class="wrap">
+    <p class="nota">La medida es aproximada, sobre un talle L.</p>
+    <button class="btn" type="button" id="gen-descargar">Descargar mockup</button>
+    <a class="btn" id="gen-wpp" target="_blank" rel="noopener" hidden>Pedir por WhatsApp</a>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" hidden>
+  <div class="lb-top"><span>Tu remera</span><button type="button" class="lb-cerrar" id="lb-cerrar" aria-label="Cerrar">×</button></div>
+  <div class="lb-img"><img id="lb-img" alt="Mockup de tu remera"></div>
+  <p class="lb-nota">Si no se descargó sola, mantené apretada la imagen (o clic derecho) y guardala.</p>
+</div>
+
+<script src="remeras.js"></script>
+<script>
+/* ---------- CONFIG: lo único que hace falta tocar ---------- */
+const CONFIG = {
+  whatsapp: '',              // número con código de país, sin + ni espacios (ej. '5491112345678'). Vacío = sin botón de WhatsApp
+  mensaje: 'Hola! Quiero encargar esta remera. Les paso el mockup que armé.',
+  prefijoArchivo: 'muta'   // nombre con el que se descarga la imagen
+};
+
+const $ = s => document.querySelector(s);
+const slug = t => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'remera';
+
+const GEN_S = 1080, GEN_TEE = { x: 210, y: 162, w: 660 };
+const GEN_DUO = { s: .74, y: 262, x: { frente: 22, dorso: 570 } };
+const GEN_ARCH = window.GEN_ARCH;
+const GEN_COLORES = [{id:'negra',n:'Negro',hex:'#151515'},{id:'blanca',n:'Blanco',hex:'#FFFFFF'},{id:'crudo',n:'Crudo',hex:'#E8E6D8'},{id:'gris-melange',n:'Gris melange',hex:'#C0C2BF'},{id:'beige',n:'Beige',hex:'#C9BC9A'},{id:'chocolate',n:'Chocolate',hex:'#463334'},{id:'amarillo',n:'Amarillo',hex:'#F4AA06'},{id:'naranja',n:'Naranja',hex:'#FA4505'},{id:'rojo',n:'Rojo',hex:'#CF0212'},{id:'fucsia',n:'Fucsia',hex:'#D1024F'},{id:'bordo',n:'Bordó',hex:'#7E0722'},{id:'rosa-bebe',n:'Rosa bebé',hex:'#F6A9B0'},{id:'rosa-chicle',n:'Rosa chicle',hex:'#F07AAE'},{id:'violeta',n:'Violeta',hex:'#A43994'},{id:'lila',n:'Lila',hex:'#A49BD8'},{id:'celeste',n:'Celeste',hex:'#78A3DE'},{id:'azul-francia',n:'Azul francia',hex:'#0562BE'},{id:'azul-marino',n:'Azul marino',hex:'#101E39'},{id:'verde-agua',n:'Verde agua',hex:'#A3D7AF'},{id:'verde-benetton',n:'Verde benetton',hex:'#059B79'},{id:'verde-oliva',n:'Verde oliva',hex:'#8E9C52'},{id:'verde-militar',n:'Verde militar',hex:'#4C5428'},{id:'verde-boston',n:'Verde boston',hex:'#1F453E'},{id:'gris-topo',n:'Gris topo',hex:'#33484E'}];
+const genColor = id => GEN_COLORES.find(x => x.id === id) || GEN_COLORES[0];
+const gen = {
+  color: 'negra', fondo: 'liso', vista: 'frente', lado: 'frente', tela: true, seed: 7, colorFondo: '#02B2E6', bgImg: null, listo: false,
+  lados: {
+    frente: { diseno: null, ejemplo: true, nombre: '', info: 'Ejemplo cargado: reemplazalo por tu diseño.', ancho: 31, alto: 24, dx: 0 },
+    dorso: { diseno: null, ejemplo: false, nombre: '', info: 'La espalda está lisa. Subí una imagen para estamparla.', ancho: 34, alto: 12, dx: 0 }
+  }
+};
+const genL = () => gen.lados[gen.lado];
+const genImg = {};
+
+function cargarImg(src) {
+  return new Promise((ok, mal) => { const i = new Image(); i.onload = () => ok(i); i.onerror = mal; i.src = src; });
+}
+async function genAssets() {
+  const claves = ['tee_negra', 'tee_blanca', 'shade_negra', 'shade_blanca', 'tee_negra_dorso', 'tee_blanca_dorso', 'shade_negra_dorso', 'shade_blanca_dorso', 'luz', 'luz_dorso'];
+  const imgs = await Promise.all(claves.map(k => cargarImg(GEN_ARCH[k])));
+  claves.forEach((k, i) => { genImg[k] = imgs[i]; });
+  gen.lados.frente.diseno = await cargarImg(GEN_ARCH.sample);
+  gen.listo = true;
+}
+
+/* ---------- fondo de agua procedural ---------- */
+const GEN_PAL = [[132,204,240],[108,192,252],[132,192,240],[84,168,216],[120,192,240],[132,204,252],[144,204,252],[108,192,240],[96,180,236],[84,180,228],[72,160,220],[150,214,250]];
+function genRnd(seed) { let s = seed >>> 0 || 1; return () => { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return ((s >>> 0) % 100000) / 100000; }; }
+let genBg = null, genBgKey = '';
+function genFondoAgua(seed) {
+  const S = GEN_S, r = genRnd(seed * 9973 + 11), cv = document.createElement('canvas'); cv.width = cv.height = S;
+  const g = cv.getContext('2d');
+  const pick = () => GEN_PAL[Math.floor(r() * GEN_PAL.length)];
+  const lo = document.createElement('canvas'); lo.width = 12; lo.height = 12; const l = lo.getContext('2d');
+  for (let y = 0; y < 12; y++) for (let x = 0; x < 12; x++) { l.fillStyle = `rgb(${pick()})`; l.fillRect(x, y, 1, 1); }
+  g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(lo, 0, 0, S, S);
+  const md = document.createElement('canvas'); md.width = 18; md.height = 60; const m = md.getContext('2d');
+  for (let y = 0; y < 60; y++) for (let x = 0; x < 18; x++) { const p = pick(); m.fillStyle = `rgba(${p},${(0.25 + r() * 0.45).toFixed(2)})`; m.fillRect(x, y, 1, 1); }
+  g.filter = 'blur(14px)'; g.drawImage(md, -20, -20, S + 40, S + 40); g.filter = 'none';
+  const px = document.createElement('canvas'); px.width = px.height = 135; const q = px.getContext('2d');
+  for (let y = 0; y < 135; y++) for (let x = 0; x < 135; x++) { if (r() < .5) continue; const p = pick(); q.fillStyle = `rgba(${p},${(r() * 0.2).toFixed(3)})`; q.fillRect(x, y, 1, 1); }
+  g.imageSmoothingEnabled = false; g.drawImage(px, 0, 0, S, S); g.imageSmoothingEnabled = true;
+  for (let i = 0; i < 60; i++) {
+    const p = pick(); g.fillStyle = `rgba(${p},${(0.18 + r() * 0.25).toFixed(2)})`;
+    const w = 80 + r() * 360, h = 14 + r() * 46; g.filter = `blur(${(2 + r() * 6).toFixed(1)}px)`; g.fillRect(r() * S - 80, r() * S, w, h);
+  }
+  g.filter = 'none';
+  const out = document.createElement('canvas'); out.width = out.height = S; const o = out.getContext('2d');
+  o.filter = 'saturate(1.35) contrast(1.06)'; o.drawImage(cv, 0, 0); o.filter = 'none';
+  return out;
+}
+function genPintarFondo(ctx) {
+  const S = GEN_S;
+  if (gen.fondo === 'agua') { const k = 'a' + gen.seed; if (genBgKey !== k) { genBg = genFondoAgua(gen.seed); genBgKey = k; } ctx.drawImage(genBg, 0, 0); }
+  else if (gen.fondo === 'liso') { ctx.fillStyle = gen.colorFondo; ctx.fillRect(0, 0, S, S); }
+  else if (gen.bgImg) { const i = gen.bgImg, s = Math.max(S / i.width, S / i.height), w = i.width * s, h = i.height * s; ctx.drawImage(i, (S - w) / 2, (S - h) / 2, w, h); }
+  else { ctx.fillStyle = '#02B2E6'; ctx.fillRect(0, 0, S, S); }
+}
+
+/* ---------- remera y estampa ---------- */
+const genTenidas = {};
+function genTee(lado) {
+  const suf = lado === 'dorso' ? '_dorso' : '';
+  if (gen.color === 'negra' || gen.color === 'blanca') return genImg['tee_' + gen.color + suf];
+  const k = gen.color + suf; if (genTenidas[k]) return genTenidas[k];
+  const base = genImg['tee_blanca' + suf], luz = genImg['luz' + suf], cv = document.createElement('canvas');
+  cv.width = base.width; cv.height = base.height; const g = cv.getContext('2d');
+  g.fillStyle = genColor(gen.color).hex; g.fillRect(0, 0, cv.width, cv.height);
+  g.globalCompositeOperation = 'multiply'; g.drawImage(luz, 0, 0);
+  g.globalCompositeOperation = 'destination-in'; g.drawImage(base, 0, 0);
+  return genTenidas[k] = cv;
+}
+const genShade = lado => genImg['shade_' + (gen.color === 'negra' ? 'negra' : 'blanca') + (lado === 'dorso' ? '_dorso' : '')];
+function genRect(lado) {
+  const l = gen.lados[lado], d = l.diseno; if (!d) return null;
+  const w = GEN_TEE.w * l.ancho / 100, h = w * d.height / d.width;
+  return { x: GEN_TEE.w / 2 - w / 2 + l.dx, y: genTee(lado).height * l.alto / 100, w, h };
+}
+const genUbic = lado => gen.vista === 'ambos' ? { x: GEN_DUO.x[lado], y: GEN_DUO.y, s: GEN_DUO.s } : { x: GEN_TEE.x, y: GEN_TEE.y, s: 1 };
+// medida aproximada: el cuerpo ocupa ~66% del ancho dibujado; pecho de un talle L ≈ 54 cm
+function genCm(lado) {
+  if (!gen.listo) return null;
+  const r = genRect(lado); if (!r) return null;
+  const cm = r.w / (GEN_TEE.w * 0.66) * 54;
+  return { w: Math.round(cm), h: Math.round(cm * r.h / r.w) };
+}
+const genTmp = document.createElement('canvas');
+function genRemera(ctx, lado) {
+  const tee = genTee(lado), shade = genShade(lado), u = genUbic(lado), W = tee.width * u.s, H = tee.height * u.s;
+  ctx.save(); ctx.filter = 'blur(18px)'; ctx.globalAlpha = .22; ctx.drawImage(tee, u.x + 6 * u.s, u.y + 14 * u.s, W, H); ctx.restore();
+  ctx.drawImage(tee, u.x, u.y, W, H);
+  const r = genRect(lado); if (!r) return;
+  const l = gen.lados[lado], t = genTmp.getContext('2d');
+  genTmp.width = tee.width; genTmp.height = tee.height;
+  t.globalCompositeOperation = 'source-over'; t.globalAlpha = 1; t.drawImage(l.diseno, r.x, r.y, r.w, r.h);
+  if (gen.tela) {
+    t.globalCompositeOperation = 'soft-light'; t.globalAlpha = gen.color === 'blanca' ? .9 : gen.color === 'negra' ? .7 : .8; t.drawImage(shade, 0, 0);
+    t.globalAlpha = 1; t.globalCompositeOperation = 'destination-in'; t.drawImage(l.diseno, r.x, r.y, r.w, r.h);
+  }
+  t.globalCompositeOperation = 'destination-in'; t.drawImage(tee, 0, 0); t.globalCompositeOperation = 'source-over';
+  ctx.drawImage(genTmp, u.x, u.y, W, H);
+}
+function genDibujar() {
+  const c = $('#gen-c'), ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, GEN_S, GEN_S); genPintarFondo(ctx);
+  if (!gen.listo) return;
+  if (gen.vista === 'ambos') { genRemera(ctx, 'frente'); genRemera(ctx, 'dorso'); }
+  else genRemera(ctx, gen.vista);
+  const l = genL(), m = genCm(gen.lado), nom = gen.lado === 'frente' ? 'Frente' : 'Espalda';
+  $('#gen-medida').textContent = m ? `${nom}: ≈ ${m.w} × ${m.h} cm (talle L)` : `${nom}: sin diseño`;
+  $('#gen-info').textContent = gen.vista === 'ambos' ? 'Tocá una remera para editar ese lado.' : 'Arrastrá la estampa para moverla.';
+  $('#gen-ancho-v').textContent = l.ancho + '%';
+  $('#gen-alto-v').textContent = l.alto + '%';
+}
+function genSync() {
+  const l = genL();
+  document.querySelectorAll('[data-glado]').forEach(x => x.setAttribute('aria-pressed', x.dataset.glado === gen.lado));
+  document.querySelectorAll('[data-gvista]').forEach(x => x.setAttribute('aria-pressed', x.dataset.gvista === gen.vista));
+  document.querySelectorAll('[data-gcolor]').forEach(x => x.setAttribute('aria-pressed', x.dataset.gcolor === gen.color));
+  document.querySelectorAll('[data-gfondo]').forEach(x => x.setAttribute('aria-pressed', x.dataset.gfondo === gen.fondo));
+  ['agua', 'liso', 'imagen'].forEach(k => { $('#gen-op-' + k).hidden = k !== gen.fondo; });
+  $('#gen-ancho').value = l.ancho; $('#gen-alto').value = l.alto;
+  $('#gen-nombre').textContent = l.info;
+  $('#gen-subir-txt').textContent = (l.diseno && !l.ejemplo ? 'Cambiar imagen de ' : 'Elegir imagen para ') + (gen.lado === 'frente' ? 'el frente' : 'la espalda');
+  $('#gen-quitar').hidden = !l.diseno;
+  $('#gen-color-txt').textContent = genColor(gen.color).n;
+  $('#gen-tela').setAttribute('aria-pressed', gen.tela);
+  document.querySelectorAll('[data-gbg]').forEach(x => x.setAttribute('aria-pressed', x.dataset.gbg.toLowerCase() === gen.colorFondo.toLowerCase()));
+}
+function avisoGen(msg) { $('#gen-medida').textContent = msg; }
+
+async function genLeer(f, destino) {
+  if (!f || !/^image\/(png|jpe?g|webp)$/.test(f.type)) { avisoGen('Ese archivo no es una imagen PNG, JPG o WEBP.'); return; }
+  if (f.size > 25 * 1024 * 1024) { avisoGen('La imagen pesa más de 25 MB.'); return; }
+  try {
+    const i = await cargarImg(URL.createObjectURL(f));
+    if (destino === 'fondo') gen.bgImg = i;
+    else {
+      Object.assign(genL(), { diseno: i, ejemplo: false, nombre: f.name.replace(/\.[^.]+$/, ''), info: `${f.name} · ${i.width} × ${i.height} px` });
+      if (gen.vista !== 'ambos') gen.vista = gen.lado;
+    }
+    genSync(); genDibujar();
+  } catch (e) { avisoGen('No se pudo abrir la imagen. Probá con otro archivo.'); }
+}
+
+async function genDescargar(btn) {
+  if (!gen.listo) return;
+  btn.disabled = true;
+  try {
+    const base = gen.lados.frente.nombre || gen.lados.dorso.nombre || 'remera';
+    const nombre = `${CONFIG.prefijoArchivo}-${slug(base).slice(0, 40)}-${gen.color}-${gen.vista === 'ambos' ? 'frente-y-dorso' : gen.vista}.jpg`;
+    const blob = await new Promise(ok => $('#gen-c').toBlob(ok, 'image/jpeg', .93));
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = nombre;
+    document.body.appendChild(a); a.click(); a.remove();
+    $('#lb-img').src = url; $('#lightbox').hidden = false;
+  } catch (err) { avisoGen('No se pudo generar la imagen. Probá de nuevo.'); }
+  btn.disabled = false;
+}
+function genWpp() {
+  const partes = [genColor(gen.color).n];
+  ['frente', 'dorso'].forEach(k => { const l = gen.lados[k]; if (!l.diseno || l.ejemplo) return; const m = genCm(k); partes.push(`${k === 'dorso' ? 'espalda' : k} ≈ ${m.w} × ${m.h} cm`); });
+  return `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(CONFIG.mensaje + '\n(' + partes.join(', ') + ')')}`;
+}
+
+/* ---------- arranque ---------- */
+$('#gen-swatches').innerHTML = GEN_COLORES.map(c => `<button type="button" data-gcolor="${c.id}" aria-label="${c.n}" title="${c.n}" style="--sw:${c.hex}"></button>`).join('');
+if (CONFIG.whatsapp) { const w = $('#gen-wpp'); w.hidden = false; $('#buybar').classList.add('con-wpp'); w.addEventListener('click', () => { w.href = genWpp(); }); }
+
+const c = $('#gen-c'), subir = $('#gen-subir');
+$('#gen-archivo').addEventListener('change', e => { genLeer(e.target.files[0], 'diseno'); e.target.value = ''; });
+$('#gen-archivofondo').addEventListener('change', e => { genLeer(e.target.files[0], 'fondo'); e.target.value = ''; });
+['dragenter', 'dragover'].forEach(ev => subir.addEventListener(ev, e => { e.preventDefault(); subir.classList.add('arrastrando'); }));
+['dragleave', 'drop'].forEach(ev => subir.addEventListener(ev, e => { e.preventDefault(); subir.classList.remove('arrastrando'); }));
+subir.addEventListener('drop', e => genLeer(e.dataTransfer.files[0], 'diseno'));
+c.addEventListener('dragover', e => e.preventDefault());
+c.addEventListener('drop', e => { e.preventDefault(); genLeer(e.dataTransfer.files[0], 'diseno'); });
+$('#gen-ancho').addEventListener('input', e => { genL().ancho = +e.target.value; genDibujar(); });
+$('#gen-alto').addEventListener('input', e => { genL().alto = +e.target.value; genDibujar(); });
+$('#gen-colorfondo').addEventListener('input', e => { gen.colorFondo = e.target.value; genSync(); genDibujar(); });
+document.addEventListener('paste', e => {
+  const it = [...(e.clipboardData?.items || [])].find(x => x.type.startsWith('image/'));
+  if (it) genLeer(it.getAsFile(), 'diseno');
+});
+
+// arrastrar la estampa sobre el lienzo
+let arr = null;
+const pt = e => { const b = c.getBoundingClientRect(); return { x: (e.clientX - b.left) * GEN_S / b.width, y: (e.clientY - b.top) * GEN_S / b.height }; };
+c.addEventListener('pointerdown', e => {
+  if (!gen.listo) return;
+  const p = pt(e);
+  if (gen.vista === 'ambos') { const lado = p.x < GEN_S / 2 ? 'frente' : 'dorso'; if (lado !== gen.lado) { gen.lado = lado; genSync(); genDibujar(); } }
+  const l = genL(); if (!l.diseno) return;
+  arr = { x: p.x, y: p.y, dx: l.dx, alto: l.alto, s: genUbic(gen.lado).s };
+  c.setPointerCapture(e.pointerId); c.classList.add('drag');
+});
+c.addEventListener('pointermove', e => {
+  if (!arr) return;
+  const p = pt(e), th = genTee(gen.lado).height, l = genL();
+  let dx = arr.dx + (p.x - arr.x) / arr.s; if (Math.abs(dx) < 8) dx = 0; l.dx = Math.max(-220, Math.min(220, dx));
+  l.alto = Math.round(Math.max(4, Math.min(55, arr.alto + (p.y - arr.y) / arr.s / th * 100)) * 2) / 2;
+  $('#gen-alto').value = l.alto; genDibujar();
+});
+['pointerup', 'pointercancel'].forEach(ev => c.addEventListener(ev, () => { arr = null; c.classList.remove('drag'); }));
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  const d = t.dataset;
+  if (d.gvista) { gen.vista = d.gvista; if (gen.vista !== 'ambos') gen.lado = gen.vista; genSync(); return genDibujar(); }
+  if (d.glado) { gen.lado = d.glado; if (gen.vista !== 'ambos') gen.vista = gen.lado; genSync(); return genDibujar(); }
+  if (d.gcolor) { gen.color = d.gcolor; genSync(); return genDibujar(); }
+  if (d.gbg) { gen.colorFondo = d.gbg; $('#gen-colorfondo').value = d.gbg.toLowerCase(); genSync(); return genDibujar(); }
+  if (d.gfondo) { gen.fondo = d.gfondo; genSync(); return genDibujar(); }
+  if (t.id === 'gen-otra') { gen.seed = Math.floor(Math.random() * 1e6); return genDibujar(); }
+  if (t.id === 'gen-centrar') { genL().dx = 0; return genDibujar(); }
+  if (t.id === 'gen-tela') { gen.tela = !gen.tela; genSync(); return genDibujar(); }
+  if (t.id === 'gen-quitar') {
+    Object.assign(genL(), { diseno: null, ejemplo: false, nombre: '', info: gen.lado === 'frente' ? 'El frente está liso. Subí una imagen para estamparlo.' : 'La espalda está lisa. Subí una imagen para estamparla.' });
+    genSync(); return genDibujar();
+  }
+  if (t.id === 'gen-descargar') return genDescargar(t);
+  if (t.id === 'lb-cerrar') $('#lightbox').hidden = true;
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#lightbox').hidden = true; });
+
+genSync(); genDibujar();
+genAssets().then(() => { genSync(); genDibujar(); }).catch(() => avisoGen('No se pudo cargar la remera. Recargá la página.'));
+
+try { $('#cart-count').textContent = localStorage.getItem('muta-cart') || '0'; } catch (e) {}
+</script>
+</body>
+</html>

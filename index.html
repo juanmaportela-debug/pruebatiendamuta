@@ -42,6 +42,8 @@
   .hero h1{margin:0;font-size:clamp(88px,14vw,170px);line-height:.95;letter-spacing:.02em}
   .hero-img{flex:1 1 340px;min-width:0;display:flex;justify-content:center;position:relative}
   .circulo{width:min(340px,80vw);aspect-ratio:1;border-radius:50%;background:var(--celeste);border:4px solid var(--tinta);box-shadow:10px 10px 0 var(--violeta);display:flex;align-items:center;justify-content:center}
+  .tee{display:block;height:auto;filter:drop-shadow(6px 12px 12px rgba(59,31,74,.3))}
+  .tee[data-remera]:not([src]){visibility:hidden}
   .sticker{position:absolute;right:8px;top:0;width:104px;height:104px;border-radius:50%;background:var(--amarillo);border:3px solid var(--tinta);display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;line-height:1.2;transform:rotate(12deg)}
 
   .cats{padding-bottom:72px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
@@ -82,7 +84,7 @@
     <nav>
       <a href="#productos">Remeras</a>
       <a href="#productos">Gorras</a>
-      <a href="#como">Tu diseño</a>
+      <a href="disenar.html">Tu diseño</a>
       <a class="carrito" href="#productos">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l-1.5 12h-11z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
         Carrito (<span id="cart-count">0</span>)
@@ -100,12 +102,12 @@
       <p style="margin:24px 0 0;font-size:19px;line-height:1.55;max-width:480px">Diseños propios y los tuyos, estampados en DTF con colores que no se van con el lavado.</p>
       <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:32px">
         <a class="btn btn-rojo" href="producto.html">Ver la tienda</a>
-        <a class="btn btn-blanco" href="#como">Estampá tu diseño</a>
+        <a class="btn btn-blanco" href="disenar.html">Estampá tu diseño</a>
       </div>
     </div>
     <div class="hero-img">
       <div class="circulo">
-        <svg width="68%" viewBox="0 0 120 116" aria-hidden="true"><path d="M30 20 L45 12 Q60 22 75 12 L90 20 L106 38 L91 48 L86 42 L86 106 L34 106 L34 42 L29 48 L14 38 Z" fill="#fff" stroke="#3B1F4A" stroke-width="3.5" stroke-linejoin="round"/><circle cx="60" cy="62" r="17" fill="#F58220" stroke="#3B1F4A" stroke-width="3"/><text x="60" y="68" text-anchor="middle" font-family="Titan One" font-size="16" fill="#fff">M</text></svg>
+        <img class="tee" style="width:72%" data-remera="blanca" data-lado="frente" data-logo alt="Remera blanca con el logo de Muta estampado">
       </div>
       <div class="sticker cap">Nuevo<br>drop</div>
     </div>
@@ -114,7 +116,7 @@
   <section class="wrap cats">
     <a class="card cat" href="#productos" style="background:var(--celeste);color:var(--tinta)">
       <span><b>Remeras</b><span>Clásicas y oversize →</span></span>
-      <svg width="110" height="106" viewBox="0 0 120 116" aria-hidden="true"><path d="M30 20 L45 12 Q60 22 75 12 L90 20 L106 38 L91 48 L86 42 L86 106 L34 106 L34 42 L29 48 L14 38 Z" fill="#fff" stroke="#3B1F4A" stroke-width="4" stroke-linejoin="round"/></svg>
+      <img class="tee" style="width:120px" data-remera="blanca" data-lado="frente" alt="">
     </a>
     <a class="card cat" href="#productos" style="background:var(--violeta);color:#fff">
       <span><b>Gorras</b><span>Trucker y 5 paneles →</span></span>
@@ -130,14 +132,14 @@
     <div class="grid">
       <a class="card prod" href="producto.html">
         <div class="prod-img" style="background:var(--celeste)">
-          <svg width="150" height="145" viewBox="0 0 120 116" aria-hidden="true"><path d="M30 20 L45 12 Q60 22 75 12 L90 20 L106 38 L91 48 L86 42 L86 106 L34 106 L34 42 L29 48 L14 38 Z" fill="#fff" stroke="#3B1F4A" stroke-width="3.5" stroke-linejoin="round"/></svg>
+          <img class="tee" style="width:170px" data-remera="blanca" data-lado="frente" data-logo alt="Remera clásica blanca con estampa al frente">
           <span class="badge cap">Nuevo</span>
         </div>
         <div class="prod-info"><div class="n">Remera clásica</div><div class="d">Algodón peinado · DTF frente</div><div class="p">[PRECIO]</div></div>
       </a>
       <a class="card prod" href="producto.html">
         <div class="prod-img" style="background:var(--naranja)">
-          <svg width="150" height="145" viewBox="0 0 120 116" aria-hidden="true"><path d="M30 20 L45 12 Q60 22 75 12 L90 20 L106 38 L91 48 L86 42 L86 106 L34 106 L34 42 L29 48 L14 38 Z" fill="#fff" stroke="#3B1F4A" stroke-width="3.5" stroke-linejoin="round"/></svg>
+          <img class="tee" style="width:170px" data-remera="negra" data-lado="dorso" data-logo alt="Remera oversize negra con estampa en la espalda">
         </div>
         <div class="prod-info"><div class="n">Remera oversize</div><div class="d">Corte amplio · DTF espalda</div><div class="p">[PRECIO]</div></div>
       </a>
@@ -160,13 +162,13 @@
   <section id="como" class="como">
     <div class="wrap" style="padding-top:72px;padding-bottom:72px">
       <h2 style="margin-bottom:8px">Estampá tu diseño</h2>
-      <p style="margin:0 0 36px;font-size:18px;max-width:560px;line-height:1.55">Mandanos tu imagen y la llevamos a la prenda que elijas.</p>
+      <p style="margin:0 0 36px;font-size:18px;max-width:560px;line-height:1.55">Probá tu imagen sobre la remera en el generador y mirá cómo queda antes de encargarla.</p>
       <div class="grid">
-        <div class="paso"><div class="num" style="background:var(--naranja)">1</div><h3>Elegí la prenda</h3><p>Remera o gorra, color y talle.</p></div>
-        <div class="paso"><div class="num" style="background:var(--celeste)">2</div><h3>Subí tu imagen</h3><p>PNG con fondo transparente, en buena resolución.</p></div>
+        <div class="paso"><div class="num" style="background:var(--naranja)">1</div><h3>Subí tu imagen</h3><p>PNG con fondo transparente, en buena resolución.</p></div>
+        <div class="paso"><div class="num" style="background:var(--celeste)">2</div><h3>Armá tu mockup</h3><p>Elegí el color de la remera, el tamaño y el lugar de la estampa.</p></div>
         <div class="paso"><div class="num" style="background:var(--amarillo)">3</div><h3>Te la mandamos</h3><p>Estampada en DTF y lista para usar.</p></div>
       </div>
-      <div style="margin-top:36px"><a class="btn btn-rojo" href="producto.html">Empezar mi diseño</a></div>
+      <div style="margin-top:36px"><a class="btn btn-rojo" href="disenar.html">Empezar mi diseño</a></div>
     </div>
   </section>
 </main>
@@ -185,7 +187,22 @@
   </div>
 </footer>
 
+<script src="remeras.js"></script>
 <script>
+  // reemplaza cada <img data-remera> por la remera realista (color, lado y logo de ejemplo)
+  (async () => {
+    let logo = null;
+    for (const img of document.querySelectorAll('img[data-remera]')) {
+      try {
+        if (img.hasAttribute('data-logo') && !logo) logo = await mutaLogo();
+        img.src = await mutaRemera({
+          color: img.dataset.remera, lado: img.dataset.lado,
+          estampa: img.hasAttribute('data-logo') ? logo : null,
+          ancho: img.dataset.lado === 'dorso' ? 40 : 26, alto: img.dataset.lado === 'dorso' ? 16 : 24
+        });
+      } catch (e) {}
+    }
+  })();
   try {
     document.getElementById('cart-count').textContent = localStorage.getItem('muta-cart') || '0';
   } catch (e) {}
