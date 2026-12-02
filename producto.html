@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remera clásica — Muta Estampas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --crema:#FFF1C9; --tinta:#3B1F4A; --tinta-2:#5E3A72;
+    --rojo:#E91D22; --celeste:#02B2E6; --amarillo:#FABC16; --naranja:#F58220; --violeta:#8755A1;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--crema);color:var(--tinta);font-family:'Montserrat',sans-serif;font-weight:500}
+  a{color:var(--violeta)} a:hover{color:var(--tinta-2)}
+  .wrap{max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
+  .cap{font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:999px;font-family:'Titan One',sans-serif;font-size:20px;text-decoration:none;border:3px solid var(--tinta);box-shadow:4px 4px 0 var(--tinta);cursor:pointer;transition:transform .12s,box-shadow .12s,background .2s}
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--tinta)}
+
+  .topbar{background:var(--violeta);color:var(--crema);font-size:12px;text-align:center;padding:10px 16px}
+  header .wrap{padding-top:20px;padding-bottom:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+  .logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .logo-m{width:48px;height:48px;border:3px solid var(--violeta);border-radius:50%;display:flex;align-items:center;justify-content:center;font:24px 'Titan One';color:var(--naranja);background:#fff}
+  .logo-t{font:26px 'Titan One';color:var(--violeta);letter-spacing:.04em}
+  .carrito{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--tinta);color:var(--crema);font-weight:700;font-size:16px}
+
+  main.wrap{padding-top:28px;padding-bottom:80px;display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start}
+  .galeria{flex:1 1 460px;min-width:0}
+  .foto{background:var(--celeste);border:4px solid var(--tinta);border-radius:32px;box-shadow:10px 10px 0 var(--violeta);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;position:relative;transition:background .25s}
+  .badge{position:absolute;top:20px;left:20px;background:var(--rojo);color:#fff;font-size:12px;padding:8px 12px;border-radius:999px;border:2px solid var(--tinta)}
+  .thumbs{display:flex;gap:12px;margin-top:20px}
+  .thumbs div{width:84px;height:84px;border:3px solid var(--tinta);border-radius:16px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+
+  .info{flex:1 1 400px;min-width:0}
+  .info h1{margin:10px 0 0;font:400 clamp(40px,5vw,56px)/1.02 'Titan One';color:var(--naranja);-webkit-text-stroke:2px #fff;paint-order:stroke fill;
+    text-shadow:1px 1px 0 var(--violeta),2px 2px 0 var(--violeta),3px 3px 0 var(--violeta),4px 4px 0 var(--violeta),5px 5px 0 var(--violeta)}
+  .label{font-weight:800;font-size:15px;margin-bottom:12px}
+  .label span{font-weight:500}
+  .swatches,.sizes{display:flex;flex-wrap:wrap;gap:12px}
+  .sw{width:48px;height:48px;border-radius:50%;border:3px solid var(--tinta);cursor:pointer}
+  .sw[aria-pressed="true"]{box-shadow:0 0 0 4px var(--crema),0 0 0 7px var(--rojo)}
+  .pill{min-width:56px;min-height:48px;border-radius:14px;border:3px solid var(--tinta);background:#fff;color:var(--tinta);font-family:'Montserrat',sans-serif;font-weight:800;font-size:16px;cursor:pointer}
+  .pill[aria-pressed="true"]{background:var(--tinta);color:var(--crema)}
+  .datos{margin-top:32px;background:#fff;border:3px solid var(--tinta);border-radius:20px;padding:20px 22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;font-size:14px;line-height:1.5}
+  .datos b{display:block;font:400 18px 'Titan One';color:var(--violeta)}
+</style>
+</head>
+<body>
+
+<div class="topbar cap">Envíos a todo el país · Estampamos tu diseño en DTF</div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html"><span class="logo-m">M</span><span class="logo-t">MUTA</span></a>
+    <div class="carrito">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l-1.5 12h-11z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      Carrito (<span id="cart-count">0</span>)
+    </div>
+  </div>
+</header>
+
+<div class="wrap" style="padding-top:8px;font-size:14px;font-weight:700">
+  <a href="index.html">Inicio</a> <span style="color:var(--tinta-2)">/ Remeras / Remera clásica</span>
+</div>
+
+<main class="wrap">
+  <div class="galeria">
+    <div class="foto" id="foto">
+      <svg width="62%" viewBox="0 0 120 116" aria-hidden="true"><path id="remera" d="M30 20 L45 12 Q60 22 75 12 L90 20 L106 38 L91 48 L86 42 L86 106 L34 106 L34 42 L29 48 L14 38 Z" fill="#fff" stroke="#3B1F4A" stroke-width="3" stroke-linejoin="round"/><rect x="44" y="46" width="32" height="32" rx="6" fill="none" stroke="#3B1F4A" stroke-width="1.6" stroke-dasharray="3 3"/><text x="60" y="65" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="6" fill="#3B1F4A">TU ESTAMPA</text></svg>
+      <span class="badge cap">Nuevo</span>
+    </div>
+    <div class="thumbs"><div>Frente</div><div>Espalda</div><div>Detalle</div></div>
+  </div>
+
+  <div class="info">
+    <p class="cap" style="margin:0;font-size:13px;color:var(--violeta)">Remeras · DTF frente</p>
+    <h1>Remera clásica</h1>
+    <div style="margin-top:18px;font-weight:800;font-size:30px">[PRECIO]</div>
+    <p style="margin:16px 0 0;font-size:17px;line-height:1.6;max-width:460px">Algodón peinado, cuello reforzado. La estampa DTF va a todo color y aguanta el lavado.</p>
+
+    <div style="margin-top:32px">
+      <div class="label">Color: <span id="color-name">Blanco</span></div>
+      <div class="swatches" id="swatches"></div>
+    </div>
+
+    <div style="margin-top:28px">
+      <div class="label">Talle: <span id="size-name">M</span></div>
+      <div class="sizes" id="sizes"></div>
+      <a href="#" style="display:inline-block;margin-top:12px;font-size:14px;font-weight:700">Guía de talles</a>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:34px">
+      <button type="button" class="btn" id="add" style="background:var(--rojo);color:#fff">Agregar al carrito</button>
+      <a class="btn" href="index.html#como" style="background:#fff;color:var(--tinta)">Subir mi diseño</a>
+    </div>
+
+    <div class="datos">
+      <div><b>Envío</b>A todo el país</div>
+      <div><b>Cambios</b>[PLAZO DE CAMBIO]</div>
+      <div><b>Pago</b>[MEDIOS DE PAGO]</div>
+    </div>
+  </div>
+</main>
+
+<script>
+  const colores = [
+    { nombre: 'Blanco',  hex: '#FFFFFF', fondo: '#02B2E6' },
+    { nombre: 'Negro',   hex: '#2A2230', fondo: '#FABC16' },
+    { nombre: 'Celeste', hex: '#02B2E6', fondo: '#FABC16' },
+    { nombre: 'Violeta', hex: '#8755A1', fondo: '#F58220' }
+  ];
+  const talles = ['S', 'M', 'L', 'XL', 'XXL'];
+
+  const foto = document.getElementById('foto');
+  const remera = document.getElementById('remera');
+  const colorName = document.getElementById('color-name');
+  const sizeName = document.getElementById('size-name');
+  const addBtn = document.getElementById('add');
+  const cartEl = document.getElementById('cart-count');
+
+  let carrito = 0;
+  try { carrito = parseInt(localStorage.getItem('muta-cart') || '0', 10); } catch (e) {}
+  cartEl.textContent = carrito;
+
+  function resetAdd() {
+    addBtn.textContent = 'Agregar al carrito';
+    addBtn.style.background = 'var(--rojo)';
+  }
+
+  const swWrap = document.getElementById('swatches');
+  colores.forEach((c, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'sw';
+    b.style.background = c.hex;
+    b.setAttribute('aria-label', c.nombre);
+    b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+    b.addEventListener('click', () => {
+      swWrap.querySelectorAll('.sw').forEach(x => x.setAttribute('aria-pressed', 'false'));
+      b.setAttribute('aria-pressed', 'true');
+      remera.setAttribute('fill', c.hex);
+      foto.style.background = c.fondo;
+      colorName.textContent = c.nombre;
+      resetAdd();
+    });
+    swWrap.appendChild(b);
+  });
+
+  const szWrap = document.getElementById('sizes');
+  talles.forEach(t => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pill';
+    b.textContent = t;
+    b.setAttribute('aria-pressed', t === 'M' ? 'true' : 'false');
+    b.addEventListener('click', () => {
+      szWrap.querySelectorAll('.pill').forEach(x => x.setAttribute('aria-pressed', 'false'));
+      b.setAttribute('aria-pressed', 'true');
+      sizeName.textContent = t;
+      resetAdd();
+    });
+    szWrap.appendChild(b);
+  });
+
+  addBtn.addEventListener('click', () => {
+    carrito++;
+    cartEl.textContent = carrito;
+    try { localStorage.setItem('muta-cart', String(carrito)); } catch (e) {}
+    addBtn.textContent = 'Agregada ✓';
+    addBtn.style.background = 'var(--violeta)';
+  });
+</script>
+</body>
+</html>

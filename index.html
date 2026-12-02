@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muta Estampas — Remeras y gorras con estampado DTF</title>
+<meta name="description" content="Remeras y gorras con estampado DTF full color. Diseños propios o el tuyo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --crema:#FFF1C9; --tinta:#3B1F4A; --tinta-2:#5E3A72;
+    --rojo:#E91D22; --celeste:#02B2E6; --amarillo:#FABC16; --naranja:#F58220; --violeta:#8755A1;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--crema);color:var(--tinta);font-family:'Montserrat',sans-serif;font-weight:500}
+  a{color:var(--violeta)} a:hover{color:var(--tinta-2)}
+  .wrap{max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
+  .cap{font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+  .titan{font-family:'Titan One',sans-serif;font-weight:400}
+  .infl{font-family:'Titan One',sans-serif;font-weight:400;color:var(--naranja);-webkit-text-stroke:3px #fff;paint-order:stroke fill;
+    text-shadow:1px 1px 0 var(--violeta),2px 2px 0 var(--violeta),3px 3px 0 var(--violeta),4px 4px 0 var(--violeta),5px 5px 0 var(--violeta),6px 6px 0 var(--violeta),7px 7px 0 var(--violeta),8px 8px 0 var(--violeta),9px 9px 0 var(--violeta),10px 10px 0 var(--violeta)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;font-family:'Titan One',sans-serif;font-size:18px;text-decoration:none;border:3px solid var(--tinta);box-shadow:4px 4px 0 var(--tinta);transition:transform .12s,box-shadow .12s}
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--tinta)}
+  .btn-rojo{background:var(--rojo);color:#fff} .btn-rojo:hover{color:#fff}
+  .btn-blanco{background:#fff;color:var(--tinta)} .btn-blanco:hover{color:var(--tinta)}
+  .card{transition:transform .12s}
+  .card:hover{transform:translate(-3px,-3px)}
+
+  .topbar{background:var(--violeta);color:var(--crema);font-size:12px;text-align:center;padding:10px 16px}
+  header .wrap{padding-top:20px;padding-bottom:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+  .logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .logo-m{width:48px;height:48px;border:3px solid var(--violeta);border-radius:50%;display:flex;align-items:center;justify-content:center;font:24px 'Titan One';color:var(--naranja);background:#fff}
+  .logo-t{font:26px 'Titan One';color:var(--violeta);letter-spacing:.04em}
+  nav{display:flex;flex-wrap:wrap;align-items:center;gap:24px;font-weight:700;font-size:16px}
+  nav a{text-decoration:none;color:var(--tinta)}
+  .carrito{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--tinta);color:var(--crema)!important}
+
+  .hero{padding-top:48px;padding-bottom:72px;display:flex;flex-wrap:wrap;align-items:center;gap:48px}
+  .hero-txt{flex:999 1 520px;min-width:0}
+  .hero h1{margin:0;font-size:clamp(88px,14vw,170px);line-height:.95;letter-spacing:.02em}
+  .hero-img{flex:1 1 340px;min-width:0;display:flex;justify-content:center;position:relative}
+  .circulo{width:min(340px,80vw);aspect-ratio:1;border-radius:50%;background:var(--celeste);border:4px solid var(--tinta);box-shadow:10px 10px 0 var(--violeta);display:flex;align-items:center;justify-content:center}
+  .sticker{position:absolute;right:8px;top:0;width:104px;height:104px;border-radius:50%;background:var(--amarillo);border:3px solid var(--tinta);display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;line-height:1.2;transform:rotate(12deg)}
+
+  .cats{padding-bottom:72px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+  .cat{text-decoration:none;border:4px solid var(--tinta);border-radius:28px;box-shadow:8px 8px 0 var(--tinta);padding:32px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .cat b{display:block;font:44px/1 'Titan One';font-weight:400}
+  .cat span span{display:block;margin-top:10px;font-weight:700;font-size:16px}
+
+  .sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:28px}
+  h2{margin:0;font:400 44px/1 'Titan One';color:var(--violeta)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+  .prod{text-decoration:none;color:var(--tinta);background:#fff;border:3px solid var(--tinta);border-radius:22px;box-shadow:6px 6px 0 var(--violeta);overflow:hidden;display:flex;flex-direction:column}
+  .prod:hover{color:var(--tinta)}
+  .prod-img{height:220px;display:flex;align-items:center;justify-content:center;border-bottom:3px solid var(--tinta);position:relative}
+  .badge{position:absolute;top:14px;left:14px;background:var(--rojo);color:#fff;font-size:11px;padding:6px 10px;border-radius:999px;border:2px solid var(--tinta)}
+  .prod-info{padding:18px 20px 22px}
+  .prod-info .n{font:22px/1.15 'Titan One'}
+  .prod-info .d{margin-top:6px;font-size:14px;color:var(--tinta-2)}
+  .prod-info .p{margin-top:14px;font-weight:800;font-size:18px}
+
+  .como{background:#fff;border-top:4px solid var(--tinta);border-bottom:4px solid var(--tinta)}
+  .paso{background:var(--crema);border:3px solid var(--tinta);border-radius:22px;padding:26px}
+  .num{width:56px;height:56px;border-radius:50%;border:3px solid var(--tinta);display:flex;align-items:center;justify-content:center;font:26px 'Titan One'}
+  .paso h3{margin:18px 0 8px;font:400 24px 'Titan One'}
+  .paso p{margin:0;font-size:16px;line-height:1.5}
+
+  footer{background:var(--violeta);color:var(--crema)}
+  footer .wrap{padding-top:48px;padding-bottom:48px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+  footer a{color:var(--crema);font-weight:700}
+</style>
+</head>
+<body>
+
+<div class="topbar cap">Envíos a todo el país · Estampamos tu diseño en DTF</div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html"><span class="logo-m">M</span><span class="logo-t">MUTA</span></a>
+    <nav>
+      <a href="#productos">Remeras</a>
+      <a href="#productos">Gorras</a>
+      <a href="#como">Tu diseño</a>
+      <a class="carrito" href="#productos">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l-1.5 12h-11z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        Carrito (<span id="cart-count">0</span>)
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div class="hero-txt">
+      <p class="cap" style="margin:0 0 12px;font-size:14px;color:var(--violeta)">Remeras · Gorras · DTF full color</p>
+      <h1 class="infl">MUTA</h1>
+      <p class="cap" style="margin:14px 0 0;font-size:clamp(20px,3vw,30px);color:var(--violeta)">Estampas</p>
+      <p style="margin:24px 0 0;font-size:19px;line-height:1.55;max-width:480px">Diseños propios y los tuyos, estampados en DTF con colores que no se van con el lavado.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:32px">
+        <a class="btn btn-rojo" href="producto.html">Ver la tienda</a>
+        <a class="btn btn-blanco" href="#como">Estampá tu diseño</a>
+      </div>
+    </div>
+    <div class="hero-img">
+      <div class="circulo">
+        <svg width="68%" viewBox="0 0 120 116" aria-hidden="true"><path d="M30 20 L45 12 Q60 22 75 12 L90 20 L106 38 L91 48 L86 42 L86 106 L34 106 L34 42 L29 48 L14 38 Z" fill="#fff" stroke="#3B1F4A" stroke-width="3.5" stroke-linejoin="round"/><circle cx="60" cy="62" r="17" fill="#F58220" stroke="#3B1F4A" stroke-width="3"/><text x="60" y="68" text-anchor="middle" font-family="Titan One" font-size="16" fill="#fff">M</text></svg>
+      </div>
+      <div class="sticker cap">Nuevo<br>drop</div>
+    </div>
+  </section>
+
+  <section class="wrap cats">
+    <a class="card cat" href="#productos" style="background:var(--celeste);color:var(--tinta)">
+      <span><b>Remeras</b><span>Clásicas y oversize →</span></span>
+      <svg width="110" height="106" viewBox="0 0 120 116" aria-hidden="true"><path d="M30 20 L45 12 Q60 22 75 12 L90 20 L106 38 L91 48 L86 42 L86 106 L34 106 L34 42 L29 48 L14 38 Z" fill="#fff" stroke="#3B1F4A" stroke-width="4" stroke-linejoin="round"/></svg>
+    </a>
+    <a class="card cat" href="#productos" style="background:var(--violeta);color:#fff">
+      <span><b>Gorras</b><span>Trucker y 5 paneles →</span></span>
+      <svg width="120" height="80" viewBox="0 0 124 84" aria-hidden="true"><path d="M14 62 Q14 14 60 14 Q104 14 104 62 Z" fill="#FABC16" stroke="#3B1F4A" stroke-width="4" stroke-linejoin="round"/><path d="M60 62 L118 62 Q118 76 98 76 L60 76 Z" fill="#fff" stroke="#3B1F4A" stroke-width="4" stroke-linejoin="round"/><circle cx="60" cy="14" r="5" fill="#3B1F4A"/></svg>
+    </a>
+  </section>
+
+  <section id="productos" class="wrap" style="padding-bottom:80px">
+    <div class="sec-head">
+      <h2>Lo más pedido</h2>
+      <a href="producto.html" style="font-weight:700;font-size:16px">Ver todo →</a>
+    </div>
+    <div class="grid">
+      <a class="card prod" href="producto.html">
+        <div class="prod-img" style="background:var(--celeste)">
+          <svg width="150" height="145" viewBox="0 0 120 116" aria-hidden="true"><path d="M30 20 L45 12 Q60 22 75 12 L90 20 L106 38 L91 48 L86 42 L86 106 L34 106 L34 42 L29 48 L14 38 Z" fill="#fff" stroke="#3B1F4A" stroke-width="3.5" stroke-linejoin="round"/></svg>
+          <span class="badge cap">Nuevo</span>
+        </div>
+        <div class="prod-info"><div class="n">Remera clásica</div><div class="d">Algodón peinado · DTF frente</div><div class="p">[PRECIO]</div></div>
+      </a>
+      <a class="card prod" href="producto.html">
+        <div class="prod-img" style="background:var(--naranja)">
+          <svg width="150" height="145" viewBox="0 0 120 116" aria-hidden="true"><path d="M30 20 L45 12 Q60 22 75 12 L90 20 L106 38 L91 48 L86 42 L86 106 L34 106 L34 42 L29 48 L14 38 Z" fill="#fff" stroke="#3B1F4A" stroke-width="3.5" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="prod-info"><div class="n">Remera oversize</div><div class="d">Corte amplio · DTF espalda</div><div class="p">[PRECIO]</div></div>
+      </a>
+      <a class="card prod" href="producto.html">
+        <div class="prod-img" style="background:var(--amarillo)">
+          <svg width="160" height="108" viewBox="0 0 124 84" aria-hidden="true"><path d="M14 62 Q14 14 60 14 Q104 14 104 62 Z" fill="#fff" stroke="#3B1F4A" stroke-width="3.5" stroke-linejoin="round"/><path d="M60 62 L118 62 Q118 76 98 76 L60 76 Z" fill="#fff" stroke="#3B1F4A" stroke-width="3.5" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="prod-info"><div class="n">Gorra trucker</div><div class="d">Frente de espuma · red atrás</div><div class="p">[PRECIO]</div></div>
+      </a>
+      <a class="card prod" href="producto.html">
+        <div class="prod-img" style="background:var(--violeta)">
+          <svg width="160" height="108" viewBox="0 0 124 84" aria-hidden="true"><path d="M14 62 Q14 14 60 14 Q104 14 104 62 Z" fill="#fff" stroke="#3B1F4A" stroke-width="3.5" stroke-linejoin="round"/><path d="M60 62 L118 62 Q118 76 98 76 L60 76 Z" fill="#fff" stroke="#3B1F4A" stroke-width="3.5" stroke-linejoin="round"/></svg>
+          <span class="badge cap">Nuevo</span>
+        </div>
+        <div class="prod-info"><div class="n">Gorra 5 paneles</div><div class="d">Gabardina · visera plana</div><div class="p">[PRECIO]</div></div>
+      </a>
+    </div>
+  </section>
+
+  <section id="como" class="como">
+    <div class="wrap" style="padding-top:72px;padding-bottom:72px">
+      <h2 style="margin-bottom:8px">Estampá tu diseño</h2>
+      <p style="margin:0 0 36px;font-size:18px;max-width:560px;line-height:1.55">Mandanos tu imagen y la llevamos a la prenda que elijas.</p>
+      <div class="grid">
+        <div class="paso"><div class="num" style="background:var(--naranja)">1</div><h3>Elegí la prenda</h3><p>Remera o gorra, color y talle.</p></div>
+        <div class="paso"><div class="num" style="background:var(--celeste)">2</div><h3>Subí tu imagen</h3><p>PNG con fondo transparente, en buena resolución.</p></div>
+        <div class="paso"><div class="num" style="background:var(--amarillo)">3</div><h3>Te la mandamos</h3><p>Estampada en DTF y lista para usar.</p></div>
+      </div>
+      <div style="margin-top:36px"><a class="btn btn-rojo" href="producto.html">Empezar mi diseño</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="titan" style="font-size:40px;line-height:1;color:var(--amarillo)">MUTA</div>
+      <div class="cap" style="margin-top:8px;font-size:12px">Estampas DTF · [CIUDAD]</div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:24px;font-size:16px">
+      <a href="#">Instagram</a>
+      <a href="#">WhatsApp</a>
+      <a href="#">Cambios y envíos</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  try {
+    document.getElementById('cart-count').textContent = localStorage.getItem('muta-cart') || '0';
+  } catch (e) {}
+</script>
+</body>
+</html>
